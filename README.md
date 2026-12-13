@@ -1,4 +1,4 @@
-# Samuel Olinsky — Gothic Editorial Portfolio
+# Samuel Olinsky — Portfolio
 
 Personal portfolio website hosted on GitHub Pages at [**bossadino.github.io/SamuelOlinsky**](https://bossadino.github.io/SamuelOlinsky/).
 
