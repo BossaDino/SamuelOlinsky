@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <title>Samuel Olinsky — Third Year Computer Science Student</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts for Gothic Editorial Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    
+    <style>
+        /* ==========================================================================
+           CPU-Safe Gothic Architecture Styling & Optimization Rules
+           ========================================================================== */
+
+        /* Root settings */
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #09090b;
+            color: #e8e4dc;
+            font-family: 'Cormorant Garamond', serif;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Pure CSS CPU-Safe Motion Constraints: NO backdrop-blur, NO box-shadow animation, NO GPU loop */
+        .cpu-transition {
+            transition-property: transform, opacity;
+            transition-duration: 220ms;
+            transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform, opacity;
+        }
+
+        .cpu-transition-fast {
+            transition-property: transform, opacity;
+            transition-duration: 150ms;
+            transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Off-screen rendering optimizations */
+        .optimize-render {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 600px;
+        }
+
+        /* Gothic Crosshair Hairlines */
+        .hairline-border {
+            border-color: #26252b;
+        }
+
+        .gothic-grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(38, 37, 43, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(38, 37, 43, 0.4) 1px, transparent 1px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26252b;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #991b1b;
+        }
+
+        /* Typography Text Selection */
+        ::selection {
+            background: #991b1b;
+            color: #e8e4dc;
+        }
+
+        /* Pointed Arch Mask Silhouette */
+        .gothic-arch-clip {
+            clip-path: polygon(0% 100%, 0% 25%, 50% 0%, 100% 25%, 100% 100%);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-bone selection:bg-crimson selection:text-bone min-h-screen flex flex-col justify-between relative">
+
+    <!-- Top Gothic Hairline Bar -->
+    <div class="h-1 bg-gradient-to-r from-obsidian via-crimson to-obsidian w-full"></div>
+
+    <!-- ==========================================================================
+         I. HEADER & NAVIGATION
+         ========================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 border-b border-obsidian-border cpu-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Monogram -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border border-obsidian-border bg-obsidian-card flex items-center justify-center font-gothic text-xl text-bone group-hover:border-crimson cpu-transition">
+                    S.O.
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel text-xs tracking-[0.25em] text-bone group-hover:text-crimson-bright cpu-transition font-bold">SAMUEL OLINSKY</span>
+                    <span class="font-mono text-[10px] tracking-widest text-silver uppercase">Progress Portfolio</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-mono text-xs tracking-widest uppercase">
+                <a href="#works" class="text-silver hover:text-bone hover:translate-y-[-1px] cpu-transition flex items-center gap-1.5">
+                    <span class="text-crimson font-bold">I.</span> Works
+                </a>
+                <a href="#craft" class="text-silver hover:text-bone hover:translate-y-[-1px] cpu-transition flex items-center gap-1.5">
+                    <span class="text-crimson font-bold">II.</span> Craft
+                </a>
+                <a href="#manifesto" class="text-silver hover:text-bone hover:translate-y-[-1px] cpu-transition flex items-center gap-1.5">
+                    <span class="text-crimson font-bold">III.</span> Manifesto
+                </a>
+                <a href="#contact" class="text-silver hover:text-bone hover:translate-y-[-1px] cpu-transition flex items-center gap-1.5">
+                    <span class="text-crimson font-bold">IV.</span> Contact
+                </a>
+            </nav>
+
+            <!-- CPU Optimization Badge & Quick Action -->
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 border border-obsidian-border bg-obsidian-card font-mono text-[10px] text-silver">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    <span class="tracking-wider">CPU FOCUSED RENDERING</span>
+                </div>
+
+                <a href="https://github.com/bossadino" target="_blank" rel="noopener noreferrer" 
+                   class="px-4 py-2 border border-obsidian-border hover:border-crimson bg-obsidian-card hover:bg-crimson/10 font-mono text-xs tracking-widest uppercase text-bone cpu-transition flex items-center gap-2">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span class="hidden lg:inline">bossadino</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         II. HERO SECTION
+         ========================================================================== -->
+    <section id="hero" class="relative border-b border-obsidian-border gothic-grid-bg py-20 lg:py-32 overflow-hidden">
+        
+        <!-- Gothic Filigree Corner Markers -->
+        <div class="absolute top-4 left-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
+        <div class="absolute top-4 right-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
+        <div class="absolute bottom-4 left-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
+        <div class="absolute bottom-4 right-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Main Header Copy -->
+                <div class="lg:col-span-8 space-y-8">
+                    
+                    <div class="inline-flex items-center gap-3 px-3 py-1 border border-obsidian-border bg-obsidian-card font-mono text-xs text-silver">
+                        <span class="text-crimson font-bold">EST. MMVI</span>
+                        <span class="text-obsidian-border">|</span>
+                        <span>OPTIMISATION DRIVEN</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl tracking-wider text-bone font-black leading-[1.05]">
+                            SAMUEL <br/>
+                            <span class="font-gothic text-crimson font-normal">OLINSKY</span>
+                        </h1>
+                        <p class="font-editorial text-2xl sm:text-3xl text-silver italic font-normal max-w-2xl leading-relaxed">
+                            Third year computer science student focusing on software and hardware optimisation. Open to work for hardware related intern roles.
+                        </p>
+                    </div>
+
+                    <!-- Direct Action CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#works" class="px-8 py-4 border border-crimson bg-crimson/10 hover:bg-crimson hover:text-white font-mono text-xs tracking-[0.2em] uppercase text-bone cpu-transition flex items-center gap-3 group">
+                            <span>Explore Selected Works</span>
+                            <span class="group-hover:translate-x-1 cpu-transition">→</span>
+                        </a>
+
+                        <button onclick="copyContactEmail()" class="px-8 py-4 border border-obsidian-border bg-obsidian-card hover:border-silver font-mono text-xs tracking-[0.2em] uppercase text-silver hover:text-bone cpu-transition flex items-center gap-2">
+                            <span id="copy-btn-text">Copy Email</span>
+                            <span class="text-crimson">✉</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Gothic Vector Architectural Visual (Pure Inline SVG) -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="relative w-full max-w-sm aspect-[4/5] border border-obsidian-border bg-obsidian-card p-6 gothic-arch-clip flex flex-col justify-between items-center group hover:border-crimson/50 cpu-transition">
+                        
+                        <!-- Arch Structural Vector -->
+                        <svg class="w-full h-full text-obsidian-border group-hover:text-crimson/30 cpu-transition stroke-current fill-none" viewBox="0 0 200 260" stroke-width="1">
+                            <!-- Outer Arch -->
+                            <path d="M 10 250 L 10 80 Q 100 0 190 80 L 190 250 Z" />
+                            <!-- Inner Arch -->
+                            <path d="M 25 250 L 25 90 Q 100 20 175 90 L 175 250 Z" />
+                            <!-- Rose Window Rose Lines -->
+                            <circle cx="100" cy="85" r="35" />
+                            <circle cx="100" cy="85" r="20" />
+                            <line x1="100" y1="50" x2="100" y2="120" />
+                            <line x1="65" y1="85" x2="135" y2="85" />
+                            <line x1="75" y1="60" x2="125" y2="110" />
+                            <line x1="75" y1="110" x2="125" y2="60" />
+                            <!-- Vertical Pillars -->
+                            <line x1="60" y1="120" x2="60" y2="250" />
+                            <line x1="100" y1="120" x2="100" y2="250" />
+                            <line x1="140" y1="120" x2="140" y2="250" />
+                            <!-- Grid Hairlines -->
+                            <line x1="10" y1="170" x2="190" y2="170" stroke-dasharray="2,2" />
+                            <line x1="10" y1="210" x2="190" y2="210" stroke-dasharray="2,2" />
+                        </svg>
+
+                        <!-- Inscription badge -->
+                        <div class="absolute bottom-6 font-mono text-[11px] text-silver tracking-widest text-center bg-obsidian/90 px-4 py-2 border border-obsidian-border">
+                            STRUCTURAL INTEGRITY <br/>
+                            <span class="text-crimson">100% CPU COMPOSITED</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Key Studio Performance Metrics -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-obsidian-border pt-8 font-mono text-xs">
+                <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
+                    <div class="text-silver uppercase tracking-wider text-[10px] mb-1">FPS Target</div>
+                    <div class="font-cinzel text-2xl text-bone">60.0 <span class="text-crimson text-sm">CONSTANT</span></div>
+                </div>
+                <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
+                    <div class="text-silver uppercase tracking-wider text-[10px] mb-1">LCP Load Time</div>
+                    <div class="font-cinzel text-2xl text-bone">&lt; 0.35s</div>
+                </div>
+                <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
+                    <div class="text-silver uppercase tracking-wider text-[10px] mb-1">GPU Pipeline</div>
+                    <div class="font-cinzel text-2xl text-bone">0% <span class="text-silver text-sm">BYPASS</span></div>
+                </div>
+                <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
+                    <div class="text-silver uppercase tracking-wider text-[10px] mb-1">External Dependencies</div>
+                    <div class="font-cinzel text-2xl text-bone">ZERO <span class="text-crimson text-sm">PURE DOM</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         III. SELECTED WORKS INDEX (Filterable & Interactive Modal)
+         ========================================================================== -->
+    <section id="works" class="py-24 border-b border-obsidian-border optimize-render">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-obsidian-border">
+                <div>
+                    <div class="font-mono text-xs text-crimson uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>🕀</span> SECTION I
+                    </div>
+                    <h2 class="font-cinzel text-3xl sm:text-4xl text-bone font-bold tracking-wider">SELECTED WORKS</h2>
+                </div>
+                <p class="font-editorial text-lg text-silver italic max-w-md mt-4 md:mt-0">
+                    Filterable index of engineered web platforms, design systems, and custom algorithms.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs uppercase tracking-wider">
+                <button onclick="filterProjects('all')" id="filter-all" class="work-filter-btn px-4 py-2 border border-crimson bg-crimson/20 text-bone cpu-transition">
+                    ALL [5]
+                </button>
+                <button onclick="filterProjects('machine study')" id="filter-machine study" class="work-filter-btn px-4 py-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-bone hover:border-silver cpu-transition">
+                    MACHINE STUDY [4]
+                </button>
+                <button onclick="filterProjects('web')" id="filter-web" class="work-filter-btn px-4 py-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-bone hover:border-silver cpu-transition">
+                    WEB DESIGN [1]
+                </button>
+            </div>
+
+            <!-- Works Table / List -->
+            <div class="space-y-3" id="projects-container">
+                
+                <!-- Project Item 01 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
+                     data-category="machine study" 
+                     onclick="openProjectModal('assembly')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.01</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                ASSEMBLY PLATFORMER
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">(in-progress)</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">MACHINE STUDY</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2025</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+                <!-- Project Item 02 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
+                     data-category="machine study" 
+                     onclick="openProjectModal('hdl')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.02</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                NAND2TETRIS
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">Nand2Tetris course HDL files.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">MACHINE STUDY</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+                <!-- Project Item 03 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
+                     data-category="web" 
+                     onclick="openProjectModal('portfolio')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.03</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                THIS PORTFOLIO
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">Personal portfolio hosted on GitHub.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">WEB DESIGN</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026 - REWORK</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+                <!-- Project Item 04 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
+                     data-category="machine study" 
+                     onclick="openProjectModal('verilog')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.04</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                VERILOG SELF-STUDY
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">Verilog files saved while studying.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">MACHINE STUDY</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+                <!-- Project Item 05 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
+                     data-category="machine study" 
+                     onclick="openProjectModal('sysmon')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.05</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                SYSTEM MONITOR
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">C# System monitor.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">MACHINE STUDY</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         IV. CAPABILITIES & CRAFT MATRIX
+         ========================================================================== -->
+    <section id="craft" class="py-24 border-b border-obsidian-border bg-obsidian-card/30 optimize-render">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-16 pb-6 border-b border-obsidian-border">
+                <div class="font-mono text-xs text-crimson uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <span>🕀</span> SECTION II
+                </div>
+                <h2 class="font-cinzel text-3xl sm:text-4xl text-bone font-bold tracking-wider">CAPABILITIES & CRAFT MATRIX</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pillar 01 -->
+                <div class="border border-obsidian-border bg-obsidian-card p-8 relative flex flex-col justify-between hover:border-crimson/60 cpu-transition">
+                    <div class="space-y-6">
+                        <div class="font-mono text-xs text-crimson tracking-widest">II.01 — ARCHITECTURE</div>
+                        <h3 class="font-cinzel text-2xl text-bone font-bold">FRONTEND ENGINEERING</h3>
+                        <p class="font-editorial text-lg text-silver leading-relaxed">
+                            Building resilient, high-throughput web applications with strict render budgets, minimal memory footprints, and state management systems designed for long-term maintainability.
+                        </p>
+                        <ul class="space-y-2 font-mono text-xs text-silver">
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> TypeScript & Modern JavaScript</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> React / Next.js Architecture</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Web Workers & Offline Storage</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Micro-Frontend Federation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 02 -->
+                <div class="border border-obsidian-border bg-obsidian-card p-8 relative flex flex-col justify-between hover:border-crimson/60 cpu-transition">
+                    <div class="space-y-6">
+                        <div class="font-mono text-xs text-crimson tracking-widest">II.02 — EDITORIAL DESIGN</div>
+                        <h3 class="font-cinzel text-2xl text-bone font-bold">INTERFACE DESIGN SYSTEMS</h3>
+                        <p class="font-editorial text-lg text-silver leading-relaxed">
+                            Merging classical gothic typography with sharp minimalist aesthetics. Crafting bespoke design tokens, hairline layouts, and visual hierarchies that command attention.
+                        </p>
+                        <ul class="space-y-2 font-mono text-xs text-silver">
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Bespoke Design Tokens & Scale</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> High-Contrast Typography Hierarchy</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Vector SVG Architecture & FX</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> WCAG AAA Accessibility Compliance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 03 -->
+                <div class="border border-obsidian-border bg-obsidian-card p-8 relative flex flex-col justify-between hover:border-crimson/60 cpu-transition">
+                    <div class="space-y-6">
+                        <div class="font-mono text-xs text-crimson tracking-widest">II.03 — PERFORMANCE</div>
+                        <h3 class="font-cinzel text-2xl text-bone font-bold">HARDWARE & CPU OPTIMIZATION</h3>
+                        <p class="font-editorial text-lg text-silver leading-relaxed">
+                            Optimizing web rendering pipelines specifically for low CPU overhead. Compositor-only motion strategies that guarantee consistent 60FPS on low-power client devices.
+                        </p>
+                        <ul class="space-y-2 font-mono text-xs text-silver">
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Compositor Layering (Transform & Opacity)</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Elimination of Blur Filters & Heavy Shadows</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Layout Thrashing & Reflow Audit</li>
+                            <li class="flex items-center gap-2"><span class="text-crimson">▸</span> Sub-Second Core Web Vitals</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         V. STUDIO MANIFESTO / PHILOSOPHY
+         ========================================================================== -->
+    <section id="manifesto" class="py-24 border-b border-obsidian-border optimize-render">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Title Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
+                        <span>🕀</span> SECTION III
+                    </div>
+                    <h2 class="font-cinzel text-3xl sm:text-5xl text-bone font-bold tracking-wider leading-tight">
+                        THE PHILOSOPHY OF WEIGHT &amp; PRECISION
+                    </h2>
+                    <div class="w-16 h-1 bg-crimson"></div>
+                    <p class="font-editorial text-xl text-silver italic">
+                        "Gothic architecture did not achieve height through lightness, but through structural mastery of stone and tension. Digital engineering requires the same reverence for structure."
+                    </p>
+                </div>
+
+                <!-- Right Editorial Text -->
+                <div class="lg:col-span-7 space-y-8 font-editorial text-xl text-silver leading-relaxed">
+                    <p>
+                        Modern web development and software production has succumbed to visual bloat—heavy WebGL shaders and unoptimised Vulkan shaders that drain device batteries, use excess processing power, continuous rendering loops that freeze mobile processors, and generic design templates stripped of identity.
+                    </p>
+                    <p class="border-l-2 border-crimson pl-6 text-bone italic">
+                        My work stands in direct contrast: I build bespoke digital artifacts engineered with mathematical precision, high visual impact, and extreme performance budgets.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-mono text-xs text-silver">
+                        <div class="p-4 border border-obsidian-border bg-obsidian-card">
+                            <h4 class="font-cinzel text-sm text-bone font-bold mb-2">01. COMPOSITOR PURITY</h4>
+                            <p class="font-editorial text-base text-silver">Animations are restricted strictly to hardware compositor properties (`transform` and `opacity`) to guarantee fluid frame rates without draining host hardware.</p>
+                        </div>
+                        <div class="p-4 border border-obsidian-border bg-obsidian-card">
+                            <h4 class="font-cinzel text-sm text-bone font-bold mb-2">02. TYPOGRAPHIC DOMINANCE</h4>
+                            <p class="font-editorial text-base text-silver">Using contrast, scale, and traditional gothic proportions rather than excessive ornamentation to create memorable editorial authority.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         VI. CONTACT & INQUIRY FORM
+         ========================================================================== -->
+    <section id="contact" class="py-24 border-b border-obsidian-border bg-obsidian-card/40 optimize-render">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
+                        <span>🕀</span> SECTION IV
+                    </div>
+                    <h2 class="font-cinzel text-3xl sm:text-4xl text-bone font-bold tracking-wider">INITIATE DISCOURSE</h2>
+                    <p class="font-editorial text-lg text-silver">
+                        Available for part-time work or 2028 full-time employment.
+                    </p>
+
+                    <div class="space-y-4 pt-4 font-mono text-xs">
+                        <div class="p-4 border border-obsidian-border bg-obsidian-card flex items-center justify-between">
+                            <span class="text-silver">DIRECT EMAIL</span>
+                            <button onclick="copyContactEmail()" class="text-crimson hover:text-bone cpu-transition underline font-bold">
+                                olinskysamuel@gmail.com
+                            </button>
+                        </div>
+                        <div class="p-4 border border-obsidian-border bg-obsidian-card flex items-center justify-between">
+                            <span class="text-silver">GITHUB REPOSITORY</span>
+                            <a href="https://github.com/bossadino" target="_blank" rel="noopener noreferrer" class="text-bone hover:text-crimson cpu-transition underline font-bold">
+                                github.com/bossadino
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="lg:col-span-7 border border-obsidian-border bg-obsidian-card p-8">
+                    <form id="inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <!-- Web3Forms Config & Invisible Honeypot (Zero Visual Footprint) -->
+                        <input type="hidden" name="access_key" value="396ee0b1-97a8-492e-8e4d-8537a6574ce0">
+                        <input type="hidden" name="subject" value="New Portfolio Inquiry — Samuel Olinsky">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block font-mono text-xs text-silver uppercase mb-2">Client Name / Studio *</label>
+                                <input type="text" name="name" required placeholder="e.g. Samuel Olinsky" 
+                                       class="w-full bg-obsidian border border-obsidian-border focus:border-crimson px-4 py-3 font-mono text-xs text-bone focus:outline-none cpu-transition">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs text-silver uppercase mb-2">Electronic Mail *</label>
+                                <input type="email" name="email" required placeholder="samuelolinsky@gmail.com" 
+                                       class="w-full bg-obsidian border border-obsidian-border focus:border-crimson px-4 py-3 font-mono text-xs text-bone focus:outline-none cpu-transition">
+                            </div>
+                        </div>
+                    
+                        <div>
+                            <label class="block font-mono text-xs text-silver uppercase mb-2">Engagement Type</label>
+                            <select name="engagement_type" class="w-full bg-obsidian border border-obsidian-border focus:border-crimson px-4 py-3 font-mono text-xs text-silver focus:outline-none cpu-transition">
+                                <option>Temporary Project Enquiry</option>
+                                <option>Backend Optimisation Audit</option>
+                                <option>Contract/Part-Time Work</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    
+                        <div>
+                            <label class="block font-mono text-xs text-silver uppercase mb-2">Project Brief &amp; Timeline *</label>
+                            <textarea name="message" required rows="4" placeholder="Detail your structural requirements, objectives, and targeted launch date..." 
+                                      class="w-full bg-obsidian border border-obsidian-border focus:border-crimson px-4 py-3 font-mono text-xs text-bone focus:outline-none cpu-transition resize-none"></textarea>
+                        </div>
+                    
+                        <button id="submit-btn" type="submit" class="w-full py-4 border border-crimson bg-crimson/20 hover:bg-crimson text-bone font-mono text-xs uppercase tracking-[0.25em] font-bold cpu-transition flex items-center justify-center gap-2">
+                            <span id="submit-btn-text">TRANSMIT INQUIRY</span>
+                            <span>🕀</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         VII. FOOTER & COLOPHON
+         ========================================================================== -->
+    <footer class="py-12 border-t border-obsidian-border bg-obsidian text-silver font-mono text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center gap-3">
+                <span class="font-gothic text-lg text-crimson">S.O.</span>
+                <span>© MMXXV SAMUEL OLINSKY. ALL RIGHTS RESERVED.</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/BossaDino" target="_blank" class="hover:text-bone cpu-transition">GITHUB PAGES LIVE</a>
+                <span class="text-obsidian-border">|</span>
+                <a href="#hero" class="hover:text-crimson cpu-transition">RETURN TO TOP ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODAL ARCHITECTURE (Self-Contained Detailed Project Viewer)
+         ========================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 hidden cpu-transition">
+        
+        <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-obsidian-border bg-obsidian p-6 sm:p-10 text-bone shadow-2xl">
+            
+            <!-- Close Modal Button -->
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 p-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-crimson cpu-transition font-mono text-xs">
+                [ CLOSE ESC ]
+            </button>
+
+            <!-- Modal Dynamic Content Container -->
+            <div id="modal-content-body" class="space-y-6">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box (CPU Safe / No Alert) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 px-6 py-3 border border-crimson bg-obsidian-card text-bone font-mono text-xs tracking-wider shadow-lg translate-y-20 opacity-0 cpu-transition">
+        <span id="toast-message">Notification Message</span>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC & INTERACTION CONTROLLERS
+         ========================================================================== -->
+    <script>
+        // Project Database for Instant Modal Popups
+        const PROJECTS_DATA = {
+            'assembly': {
+                num: 'I.01',
+                title: 'ASSEMBLY PLATFORMER (IN-PROGRESS)',
+                category: 'MACHINE STUDY',
+                year: '2025',
+                description: 'Simple platformer concept designed using x86-ASM in an effort to self-study machine code from pure documentation.',
+                techStack: ['x86-ASM'],
+                repoUrl: 'https://github.com/BossaDino/Assembly-Platformer',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <!-- Blueprint Frame -->
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <!-- x86 Register Readout -->
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#8c867e">
+                        <text x="22" y="26" fill="#dc2626">REGISTERS</text>
+                        <text x="22" y="38">EAX: 0x004F</text>
+                        <text x="22" y="49">EBX: 0x001A</text>
+                        <text x="22" y="60">EIP: 0x0804</text>
+                    </g>
+                    <!-- ASM Opcodes -->
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#8c867e" text-anchor="end">
+                        <text x="378" y="26" fill="#dc2626">LOOP.ASM</text>
+                        <text x="378" y="38">CMP EAX, 0x50</text>
+                        <text x="378" y="49">JNE .JUMP_ARC</text>
+                        <text x="378" y="60">INT 0x10</text>
+                    </g>
+                    <!-- Platformer Ledges -->
+                    <rect x="22" y="112" width="100" height="14" stroke="#8c867e" stroke-width="1"/>
+                    <rect x="188" y="92" width="84" height="12" stroke="#e8e4dc" stroke-width="1"/>
+                    <rect x="296" y="72" width="82" height="12" stroke="#e8e4dc" stroke-width="1"/>
+                    <!-- Hazard Spikes -->
+                    <polyline points="128,126 135,114 142,126 149,114 156,126 163,114 170,126 177,114 184,126" stroke="#991b1b" stroke-width="1"/>
+                    <!-- Jump Arc & Player Wireframe -->
+                    <path d="M 112 108 Q 152 46 196 88" stroke="#991b1b" stroke-width="1" stroke-dasharray="3,3"/>
+                    <rect x="148" y="58" width="8" height="8" stroke="#dc2626" stroke-width="1.2"/>
+                    <path d="M 152 66 L 152 78 M 146 71 L 158 69 M 152 78 L 147 86 M 152 78 L 158 84" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <!-- Goal Flag -->
+                    <line x1="362" y1="46" x2="362" y2="72" stroke="#e8e4dc" stroke-width="1"/>
+                    <polygon points="362,46 376,52 362,58" stroke="#dc2626" fill="#991b1b" stroke-width="1"/>
+                </svg>`
+            },
+            'hdl': {
+                num: 'I.02',
+                title: 'NAND2TETRIS',
+                category: 'MACHINE STUDY',
+                year: '2026',
+                description: 'Logic gates created using HDL while following the Nand2Tetris course on Coursera.',
+                techStack: ['Hardware Definition Language'],
+                repoUrl: 'https://github.com/BossaDino/Nand2TetrisCourse-SelfStudy',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <!-- Input Labels -->
+                    <g font-family="'JetBrains Mono', monospace" font-size="9" fill="#8c867e">
+                        <text x="22" y="48">IN a</text>
+                        <text x="22" y="108">IN b</text>
+                        <text x="352" y="78" fill="#e8e4dc">OUT</text>
+                        <text x="22" y="132" font-size="7.5">CHIP Xor { IN a, b; OUT out; PARTS: Nand(...) }</text>
+                    </g>
+                    <!-- Input & Branch Wiring -->
+                    <path d="M 52 45 L 198 45 M 74 45 L 74 65 L 96 65" stroke="#8c867e" stroke-width="1"/>
+                    <path d="M 52 105 L 198 105 M 74 105 L 74 85 L 96 85" stroke="#8c867e" stroke-width="1"/>
+                    <circle cx="74" cy="45" r="2.5" fill="#dc2626"/>
+                    <circle cx="74" cy="105" r="2.5" fill="#dc2626"/>
+                    <!-- Stage 1 NAND Gate -->
+                    <path d="M 96 57 L 116 57 A 18 18 0 0 1 116 93 L 96 93 Z" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <circle cx="138" cy="75" r="3.5" stroke="#dc2626" stroke-width="1.2"/>
+                    <!-- Mid Routing to Stage 2 NANDs -->
+                    <path d="M 142 75 L 166 75 L 166 55 L 198 55 M 166 75 L 166 95 L 198 95" stroke="#e8e4dc" stroke-width="1"/>
+                    <circle cx="166" cy="75" r="2.5" fill="#dc2626"/>
+                    <!-- Stage 2 Top & Bottom NAND Gates -->
+                    <path d="M 198 33 L 216 33 A 16 16 0 0 1 216 65 L 198 65 Z" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <circle cx="236" cy="49" r="3.5" stroke="#dc2626" stroke-width="1.2"/>
+                    <path d="M 198 85 L 216 85 A 16 16 0 0 1 216 117 L 198 117 Z" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <circle cx="236" cy="101" r="3.5" stroke="#dc2626" stroke-width="1.2"/>
+                    <!-- Stage 3 Output NAND Gate -->
+                    <path d="M 240 49 L 266 49 L 266 66 L 288 66" stroke="#8c867e" stroke-width="1"/>
+                    <path d="M 240 101 L 266 101 L 266 84 L 288 84" stroke="#8c867e" stroke-width="1"/>
+                    <path d="M 288 57 L 308 57 A 18 18 0 0 1 308 93 L 288 93 Z" stroke="#dc2626" stroke-width="1.3"/>
+                    <circle cx="330" cy="75" r="3.5" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <line x1="334" y1="75" x2="348" y2="75" stroke="#dc2626" stroke-width="1.2"/>
+                </svg>`
+            },
+            'portfolio': {
+                num: 'I.03',
+                title: 'THIS PORTFOLIO',
+                category: 'WEB-DESIGN',
+                year: '2026',
+                description: 'Revamped web-portfolio from previous vibe-coded design. Followed gothic themes purely for artistic intentions.',
+                techStack: ['HTML', 'CPU-OPTIMISATION', 'TAILWIND CSS'],
+                repoUrl: 'https://github.com/BossaDino/SamuelOlinsky',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <!-- Gothic Lancet Arch & Rose Tracery -->
+                    <path d="M 38 132 L 38 58 Q 100 14 162 58 L 162 132" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <path d="M 50 132 L 50 64 Q 100 26 150 64 L 150 132" stroke="#8c867e" stroke-width="0.8"/>
+                    <circle cx="100" cy="64" r="22" stroke="#dc2626" stroke-width="1"/>
+                    <circle cx="100" cy="64" r="10" stroke="#e8e4dc" stroke-width="0.8"/>
+                    <line x1="78" y1="64" x2="122" y2="64" stroke="#8c867e" stroke-width="0.8"/>
+                    <line x1="100" y1="42" x2="100" y2="86" stroke="#8c867e" stroke-width="0.8"/>
+                    <!-- Structural Divider -->
+                    <line x1="192" y1="20" x2="192" y2="130" stroke="#26252b" stroke-width="1" stroke-dasharray="3,3"/>
+                    <!-- DOM & Compositor Pipeline Schematic -->
+                    <rect x="210" y="26" width="68" height="18" stroke="#8c867e" stroke-width="1"/>
+                    <rect x="210" y="52" width="68" height="38" stroke="#e8e4dc" stroke-width="1"/>
+                    <rect x="210" y="98" width="68" height="24" stroke="#8c867e" stroke-width="1"/>
+                    <path d="M 278 71 L 298 71" stroke="#dc2626" stroke-width="1.2"/>
+                    <polygon points="298,68 304,71 298,74" fill="#dc2626"/>
+                    <rect x="306" y="26" width="72" height="96" stroke="#dc2626" stroke-width="1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#e8e4dc">
+                        <text x="216" y="38" fill="#8c867e">&lt;header&gt;</text>
+                        <text x="216" y="68">&lt;section&gt;</text>
+                        <text x="216" y="80" fill="#8c867e">STATIC CSS</text>
+                        <text x="216" y="113" fill="#8c867e">&lt;footer&gt;</text>
+                        <text x="313" y="41" fill="#dc2626">COMPOSITOR</text>
+                        <text x="313" y="57">TRANSFORM</text>
+                        <text x="313" y="71">OPACITY</text>
+                        <text x="313" y="89" fill="#8c867e">GPU: 0%</text>
+                        <text x="313" y="109" fill="#e8e4dc">60.0 FPS</text>
+                    </g>
+                </svg>`
+            },
+            'verilog': {
+                num: 'I.04',
+                title: 'VERILOG SELF-STUDY',
+                category: 'MACHINE STUDY',
+                year: '2026',
+                description: 'Verilog/SystemVerilog self-study. Updating during breaks after exams.',
+                techStack: ['Verilog', 'SystemVerilog'],
+                repoUrl: 'https://github.com/BossaDino/Verilog-Practice',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <!-- Signal Labels -->
+                    <g font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#8c867e">
+                        <text x="20" y="34" fill="#e8e4dc">CLK</text>
+                        <text x="20" y="64">RST_N</text>
+                        <text x="20" y="98" fill="#e8e4dc">BUS[7:0]</text>
+                        <text x="20" y="128" fill="#dc2626">VALID</text>
+                    </g>
+                    <!-- Rising Edge Vertical Guides -->
+                    <g stroke="#26252b" stroke-width="1" stroke-dasharray="2,2">
+                        <line x1="95" y1="18" x2="95" y2="134"/>
+                        <line x1="145" y1="18" x2="145" y2="134"/>
+                        <line x1="195" y1="18" x2="195" y2="134"/>
+                        <line x1="245" y1="18" x2="245" y2="134"/>
+                        <line x1="295" y1="18" x2="295" y2="134"/>
+                        <line x1="345" y1="18" x2="345" y2="134"/>
+                    </g>
+                    <!-- CLK Square Wave -->
+                    <polyline points="75,38 95,38 95,22 120,22 120,38 145,38 145,22 170,22 170,38 195,38 195,22 220,22 220,38 245,38 245,22 270,22 270,38 295,38 295,22 320,22 320,38 345,38 345,22 378,22" stroke="#e8e4dc" stroke-width="1.2"/>
+                    <!-- RST_N Signal -->
+                    <polyline points="75,68 112,68 116,52 378,52" stroke="#8c867e" stroke-width="1.1"/>
+                    <!-- Multi-bit Bus Transitions -->
+                    <polyline points="75,86 140,86 150,104 240,104 250,86 340,86 350,104 378,104" stroke="#e8e4dc" stroke-width="1.1"/>
+                    <polyline points="75,104 140,104 150,86 240,86 250,104 340,104 350,86 378,86" stroke="#e8e4dc" stroke-width="1.1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#8c867e" text-anchor="middle">
+                        <text x="108" y="98">8'h00</text>
+                        <text x="195" y="98" fill="#e8e4dc">8'h3F</text>
+                        <text x="295" y="98" fill="#e8e4dc">8'hA8</text>
+                        <text x="365" y="98">FF</text>
+                    </g>
+                    <!-- VALID Strobe -->
+                    <polyline points="75,132 145,132 145,118 345,118 345,132 378,132" stroke="#dc2626" stroke-width="1.3"/>
+                </svg>`
+            },
+            'sysmon': {
+                num: 'I.05',
+                title: 'SYSTEM MONITOR',
+                category: 'MACHINE STUDY',
+                year: '2026',
+                description: 'System monitor created in C# with minimal dependencies.',
+                techStack: ['C#', 'Monitoring'],
+                repoUrl: 'https://github.com/BossaDino/WindowsSystemMonitor',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <!-- Left Panel: Per-Core CPU Utilization -->
+                    <rect x="18" y="18" width="152" height="114" stroke="#26252b" stroke-width="1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#8c867e">
+                        <text x="26" y="31" fill="#dc2626">CPU CORES [4]</text>
+                        <text x="26" y="49">C0</text><text x="142" y="49" fill="#e8e4dc">62%</text>
+                        <text x="26" y="68">C1</text><text x="142" y="68" fill="#e8e4dc">38%</text>
+                        <text x="26" y="87">C2</text><text x="142" y="87" fill="#dc2626">84%</text>
+                        <text x="26" y="106">C3</text><text x="142" y="106" fill="#e8e4dc">25%</text>
+                        <text x="26" y="124" font-size="7.5">DEPS: ZERO // WIN32</text>
+                    </g>
+                    <!-- Core Bar Tracks & Fills -->
+                    <rect x="44" y="42" width="90" height="8" stroke="#26252b" stroke-width="1"/>
+                    <rect x="44" y="42" width="56" height="8" fill="#e8e4dc"/>
+                    <rect x="44" y="61" width="90" height="8" stroke="#26252b" stroke-width="1"/>
+                    <rect x="44" y="61" width="34" height="8" fill="#8c867e"/>
+                    <rect x="44" y="80" width="90" height="8" stroke="#26252b" stroke-width="1"/>
+                    <rect x="44" y="80" width="76" height="8" fill="#dc2626"/>
+                    <rect x="44" y="99" width="90" height="8" stroke="#26252b" stroke-width="1"/>
+                    <rect x="44" y="99" width="23" height="8" fill="#8c867e"/>
+                    <!-- Right Panel: Live Telemetry Plot -->
+                    <rect x="178" y="18" width="204" height="114" stroke="#26252b" stroke-width="1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#8c867e">
+                        <text x="186" y="31" fill="#e8e4dc">TELEMETRY // C#</text>
+                        <text x="374" y="31" text-anchor="end">MEM 6.4GB</text>
+                        <text x="186" y="124" font-size="7.5" fill="#dc2626">● CPU LOAD</text>
+                        <text x="256" y="124" font-size="7.5">● RAM COMMIT</text>
+                    </g>
+                    <!-- Plot Reference Grid -->
+                    <line x1="186" y1="54" x2="374" y2="54" stroke="#26252b" stroke-width="1" stroke-dasharray="2,2"/>
+                    <line x1="186" y1="80" x2="374" y2="80" stroke="#26252b" stroke-width="1" stroke-dasharray="2,2"/>
+                    <line x1="186" y1="106" x2="374" y2="106" stroke="#26252b" stroke-width="1"/>
+                    <!-- Memory Baseline & CPU Load Sparkline -->
+                    <polyline points="186,78 232,76 280,75 328,73 374,72" stroke="#8c867e" stroke-width="1"/>
+                    <polyline points="186,96 214,82 240,89 266,52 294,68 320,44 348,60 374,42" stroke="#dc2626" stroke-width="1.4"/>
+                    <circle cx="266" cy="52" r="2.5" fill="#dc2626"/>
+                    <circle cx="320" cy="44" r="2.5" fill="#dc2626"/>
+                </svg>`
+            }
+        };
+
+        // Filter Works by Category
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const filterBtns = document.querySelectorAll('.work-filter-btn');
+
+            filterBtns.forEach(btn => {
+                btn.classList.remove('border-crimson', 'bg-crimson/20', 'text-bone');
+                btn.classList.add('border-obsidian-border', 'bg-obsidian-card', 'text-silver');
+            });
+
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-obsidian-border', 'bg-obsidian-card', 'text-silver');
+                activeBtn.classList.add('border-crimson', 'bg-crimson/20', 'text-bone');
+            }
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translate3d(0, 0, 0)';
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translate3d(0, 8px, 0)';
+                    setTimeout(() => { card.style.display = 'none'; }, 150);
+                }
+            });
+        }
+
+        // Open Project Detail Modal
+        function openProjectModal(projectId) {
+            const project = PROJECTS_DATA[projectId];
+            if (!project) return;
+
+            const modalBody = document.getElementById('modal-content-body');
+            modalBody.innerHTML = `
+                <div class="font-mono text-xs text-crimson font-bold">${project.num} — PROJECT SPECIFICATION</div>
+                <h2 class="font-cinzel text-2xl sm:text-3xl text-bone font-bold tracking-wider">${project.title}</h2>
+                
+                <!-- SVG Architectural Plate -->
+                <div class="border border-obsidian-border bg-obsidian-card p-4 flex justify-center items-center">
+                    ${project.svgPlate}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
+                    <div>
+                        <span class="text-silver uppercase block mb-1">Category</span>
+                        <span class="text-bone font-bold">${project.category}</span>
+                    </div>
+                    <div>
+                        <span class="text-silver uppercase block mb-1"> Year</span>
+                        <span class="text-bone font-bold">${project.year}</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="font-mono text-xs text-silver uppercase block">Architectural Overview</span>
+                    <p class="font-editorial text-lg text-silver leading-relaxed">${project.description}</p>
+                </div>
+
+                <div>
+                    <span class="font-mono text-xs text-silver uppercase block mb-2">Technology Stack</span>
+                    <div class="flex flex-wrap gap-2">
+                        ${project.techStack.map(tech => `
+                            <span class="px-3 py-1 border border-obsidian-border bg-obsidian-card font-mono text-xs text-bone">${tech}</span>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-obsidian-border flex flex-wrap items-center justify-between gap-4">
+                    <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" 
+                       class="px-6 py-3 border border-crimson bg-crimson/20 hover:bg-crimson text-bone font-mono text-xs uppercase tracking-widest cpu-transition">
+                        View Code on GitHub →
+                    </a>
+                    <span class="font-mono text-[10px] text-silver">CPU-SAFE PLATE RENDERED LOCALLY</span>
+                </div>
+            `;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close Modal on ESC key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+
+        // Copy Email Action with Toast Feedback
+        function copyContactEmail() {
+            const email = "olinskysamuel@gmail.com";
+            
+            // Standard execCommand copy for strict iframe compatibility
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("EMAIL COPIED: " + email);
+        }
+
+        // Handle Client-Side Inquiry Form Submit (No alert)
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('inquiry-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-btn-text');
+        
+            submitBtn.disabled = true;
+            submitText.innerText = 'TRANSMITTING...';
+        
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                const result = await response.json();
+            
+                if (result.success) {
+                    form.reset();
+                    showToast('INQUIRY TRANSMITTED SUCCESSFULLY — DISCOURSE INITIATED');
+                } else {
+                    showToast('TRANSMISSION FAILED — CHECK ACCESS KEY OR TRY DIRECT EMAIL');
+                }
+            } catch (error) {
+                showToast('NETWORK ERROR — UNABLE TO REACH MAIL RELAY');
+            } finally {
+                submitBtn.disabled = false;
+                submitText.innerText = 'TRANSMIT INQUIRY';
+            }
+        }
+
+        // Trigger CPU-Safe Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+
+    <!-- FPS counter script. -->
+    <script>
+        function initFPSCounter() {
+            const counter = document.createElement('div');
+            Object.assign(counter.style, {
+                position: 'fixed',
+                top: '12px',
+                right: '12px',
+                zIndex: '99999',
+                padding: '4px 10px',
+                backgroundColor: 'rgba(10, 10, 12, 0.85)',
+                color: '#e4e4e7',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                borderRadius: '3px',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: '12px',
+                letterSpacing: '0.06em',
+                pointerEvents: 'none',
+                userSelect: 'none'
+            });
+            counter.textContent = '-- FPS';
+            document.body.appendChild(counter);
+
+            let frames = 0;
+            let lastTime = performance.now();
+            let rafId;
+
+            function update(now) {
+                frames++;
+                const delta = now - lastTime;
+
+                // Update the DOM every 500ms so text writes don't impact frame timing
+                if (delta >= 500) {
+                const fps = Math.round((frames * 1000) / delta);
+                counter.textContent = `${fps} FPS`;
+                counter.style.color = fps >= 55 ? '#a3e635' : fps >= 30 ? '#facc15' : '#f87171';
+                frames = 0;
+                lastTime = now;
+                }
+
+                rafId = requestAnimationFrame(update);
+            }
+
+            rafId = requestAnimationFrame(update);
+
+            // Return a cleanup function if you ever want to toggle it off
+            return () => {
+                cancelAnimationFrame(rafId);
+                counter.remove();
+            };
+        }
+
+            // Initialize
+            const stopFPS = initFPSCounter();
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #09090b;
+  --color-obsidian-card: #111116;
+  --color-obsidian-hover: #18181f;
+  --color-obsidian-border: #26252b;
+
+  --color-bone: #e8e4dc;
+
+  --color-silver: #8c867e;
+  --color-silver-dark: #54504a;
+
+  --color-crimson: #991b1b;
+  --color-crimson-bright: #dc2626;
+  --color-crimson-muted: #450a0a;
+
+  --font-gothic: "Cinzel Decorative", "UnifrakturMaguntia", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-editorial: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
