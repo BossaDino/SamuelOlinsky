@@ -14,9 +14,7 @@
 
     
     <style>
-        /* ==========================================================================
-           CPU-Safe Gothic Architecture Styling & Optimization Rules
-           ========================================================================== */
+        /* CPU-safe styling and optimization rules */
 
         /* Root settings */
         :root {
@@ -32,7 +30,7 @@
             overflow-x: hidden;
         }
 
-        /* Pure CSS CPU-Safe Motion Constraints: NO backdrop-blur, NO box-shadow animation, NO GPU loop */
+        /* Pure CSS CPU-safe motion constraints */
         .cpu-transition {
             transition-property: transform, opacity;
             transition-duration: 220ms;
@@ -52,7 +50,7 @@
             contain-intrinsic-size: 1px 600px;
         }
 
-        /* Gothic Crosshair Hairlines */
+        /* Crosshair hairlines */
         .hairline-border {
             border-color: #26252b;
         }
@@ -64,7 +62,7 @@
                 linear-gradient(to bottom, rgba(38, 37, 43, 0.4) 1px, transparent 1px);
         }
 
-        /* Custom scrollbar */
+        /* Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -78,30 +76,28 @@
             background: #991b1b;
         }
 
-        /* Typography Text Selection */
+        /* Typography text selection */
         ::selection {
             background: #991b1b;
             color: #e8e4dc;
         }
 
-        /* Pointed Arch Mask Silhouette */
+        /* Pointed arch mask silhouette */
         .gothic-arch-clip {
             clip-path: polygon(0% 100%, 0% 25%, 50% 0%, 100% 25%, 100% 100%);
         }
     </style>
 </head>
 <body class="bg-obsidian text-bone selection:bg-crimson selection:text-bone min-h-screen flex flex-col justify-between relative">
-
-    <!-- Top Gothic Hairline Bar -->
     <div class="h-1 bg-gradient-to-r from-obsidian via-crimson to-obsidian w-full"></div>
 
     <!-- ==========================================================================
-         I. HEADER & NAVIGATION
+         HEADER & NAVIGATION
          ========================================================================== -->
     <header class="sticky top-0 z-40 bg-obsidian/95 border-b border-obsidian-border cpu-transition">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <!-- Brand Monogram -->
+            <!-- Brand monogram -->
             <a href="#hero" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 border border-obsidian-border bg-obsidian-card flex items-center justify-center font-gothic text-xl text-bone group-hover:border-crimson cpu-transition">
                     S.O.
@@ -112,7 +108,7 @@
                 </div>
             </a>
 
-            <!-- Navigation Links -->
+            <!-- Navigation links -->
             <nav class="hidden md:flex items-center space-x-8 font-mono text-xs tracking-widest uppercase">
                 <a href="#works" class="text-silver hover:text-bone hover:translate-y-[-1px] cpu-transition flex items-center gap-1.5">
                     <span class="text-crimson font-bold">I.</span> Works
@@ -128,7 +124,7 @@
                 </a>
             </nav>
 
-            <!-- CPU Optimization Badge & Quick Action -->
+            <!-- CPU optimization badge and quick action -->
             <div class="flex items-center gap-4">
                 <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 border border-obsidian-border bg-obsidian-card font-mono text-[10px] text-silver">
                     <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -147,7 +143,7 @@
     </header>
 
     <!-- ==========================================================================
-         II. HERO SECTION
+         HERO SECTION
          ========================================================================== -->
     <section id="hero" class="relative border-b border-obsidian-border gothic-grid-bg py-20 lg:py-32 overflow-hidden">
         
@@ -160,7 +156,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Main Header Copy -->
+                <!-- Main header copy -->
                 <div class="lg:col-span-8 space-y-8">
                     
                     <div class="inline-flex items-center gap-3 px-3 py-1 border border-obsidian-border bg-obsidian-card font-mono text-xs text-silver">
@@ -179,7 +175,7 @@
                         </p>
                     </div>
 
-                    <!-- Direct Action CTAs -->
+                    <!-- Direct action CTAs -->
                     <div class="flex flex-wrap items-center gap-4 pt-4">
                         <a href="#works" class="px-8 py-4 border border-crimson bg-crimson/10 hover:bg-crimson hover:text-white font-mono text-xs tracking-[0.2em] uppercase text-bone cpu-transition flex items-center gap-3 group">
                             <span>Explore Selected Works</span>
@@ -194,28 +190,28 @@
 
                 </div>
 
-                <!-- Gothic Vector Architectural Visual (Pure Inline SVG) -->
+                <!-- Vector architectural visual (Pure Inline SVG) -->
                 <div class="lg:col-span-4 flex justify-center">
                     <div class="relative w-full max-w-sm aspect-[4/5] border border-obsidian-border bg-obsidian-card p-6 gothic-arch-clip flex flex-col justify-between items-center group hover:border-crimson/50 cpu-transition">
                         
-                        <!-- Arch Structural Vector -->
+                        <!-- Arch structural vector -->
                         <svg class="w-full h-full text-obsidian-border group-hover:text-crimson/30 cpu-transition stroke-current fill-none" viewBox="0 0 200 260" stroke-width="1">
-                            <!-- Outer Arch -->
+                            <!-- Outer arch -->
                             <path d="M 10 250 L 10 80 Q 100 0 190 80 L 190 250 Z" />
-                            <!-- Inner Arch -->
+                            <!-- Inner arch -->
                             <path d="M 25 250 L 25 90 Q 100 20 175 90 L 175 250 Z" />
-                            <!-- Rose Window Rose Lines -->
+                            <!-- Rose window rose lines -->
                             <circle cx="100" cy="85" r="35" />
                             <circle cx="100" cy="85" r="20" />
                             <line x1="100" y1="50" x2="100" y2="120" />
                             <line x1="65" y1="85" x2="135" y2="85" />
                             <line x1="75" y1="60" x2="125" y2="110" />
                             <line x1="75" y1="110" x2="125" y2="60" />
-                            <!-- Vertical Pillars -->
+                            <!-- Vertical pillars -->
                             <line x1="60" y1="120" x2="60" y2="250" />
                             <line x1="100" y1="120" x2="100" y2="250" />
                             <line x1="140" y1="120" x2="140" y2="250" />
-                            <!-- Grid Hairlines -->
+                            <!-- Grid hairlines -->
                             <line x1="10" y1="170" x2="190" y2="170" stroke-dasharray="2,2" />
                             <line x1="10" y1="210" x2="190" y2="210" stroke-dasharray="2,2" />
                         </svg>
@@ -230,7 +226,7 @@
 
             </div>
 
-            <!-- Key Studio Performance Metrics -->
+            <!-- Performance metrics -->
             <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-obsidian-border pt-8 font-mono text-xs">
                 <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
                     <div class="text-silver uppercase tracking-wider text-[10px] mb-1">FPS Target</div>
@@ -254,12 +250,12 @@
     </section>
 
     <!-- ==========================================================================
-         III. SELECTED WORKS INDEX (Filterable & Interactive Modal)
+         SELECTED WORKS INDEX (Filterable and Interactive Modal)
          ========================================================================== -->
     <section id="works" class="py-24 border-b border-obsidian-border optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <!-- Section Title Header -->
+            <!-- Section title header -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-obsidian-border">
                 <div>
                     <div class="font-mono text-xs text-crimson uppercase tracking-widest mb-2 flex items-center gap-2">
@@ -272,7 +268,7 @@
                 </p>
             </div>
 
-            <!-- Category Filter Tabs -->
+            <!-- Category filter tabs -->
             <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs uppercase tracking-wider">
                 <button onclick="filterProjects('all')" id="filter-all" class="work-filter-btn px-4 py-2 border border-crimson bg-crimson/20 text-bone cpu-transition">
                     ALL [5]
@@ -285,10 +281,9 @@
                 </button>
             </div>
 
-            <!-- Works Table / List -->
+            <!-- Works table -->
             <div class="space-y-3" id="projects-container">
-                
-                <!-- Project Item 01 -->
+
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('assembly')">
@@ -309,7 +304,6 @@
                     </div>
                 </div>
 
-                <!-- Project Item 02 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('hdl')">
@@ -330,7 +324,6 @@
                     </div>
                 </div>
 
-                <!-- Project Item 03 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="web" 
                      onclick="openProjectModal('portfolio')">
@@ -351,7 +344,6 @@
                     </div>
                 </div>
 
-                <!-- Project Item 04 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('verilog')">
@@ -372,7 +364,6 @@
                     </div>
                 </div>
 
-                <!-- Project Item 05 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('sysmon')">
@@ -398,7 +389,7 @@
     </section>
 
     <!-- ==========================================================================
-         IV. CAPABILITIES & CRAFT MATRIX
+         CAPABILITIES AND CRAFT MATRIX
          ========================================================================== -->
     <section id="craft" class="py-24 border-b border-obsidian-border bg-obsidian-card/30 optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -468,14 +459,14 @@
     </section>
 
     <!-- ==========================================================================
-         V. STUDIO MANIFESTO / PHILOSOPHY
+         MANIFESTO / PHILOSOPHY
          ========================================================================== -->
     <section id="manifesto" class="py-24 border-b border-obsidian-border optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
-                <!-- Left Title Column -->
+                <!-- Left title column -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
                         <span>🕀</span> SECTION III
@@ -489,7 +480,7 @@
                     </p>
                 </div>
 
-                <!-- Right Editorial Text -->
+                <!-- Right editorial text -->
                 <div class="lg:col-span-7 space-y-8 font-editorial text-xl text-silver leading-relaxed">
                     <p>
                         Modern web development and software production has succumbed to visual bloat—heavy WebGL shaders and unoptimised Vulkan shaders that drain device batteries, use excess processing power, continuous rendering loops that freeze mobile processors, and generic design templates stripped of identity.
@@ -515,14 +506,14 @@
     </section>
 
     <!-- ==========================================================================
-         VI. CONTACT & INQUIRY FORM
+         CONTACT AND INQUIRY FORM
          ========================================================================== -->
     <section id="contact" class="py-24 border-b border-obsidian-border bg-obsidian-card/40 optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
-                <!-- Left Info -->
+                <!-- Left info -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
                         <span>🕀</span> SECTION IV
@@ -548,10 +539,11 @@
                     </div>
                 </div>
 
-                <!-- Right Form -->
+                <!-- Right form -->
                 <div class="lg:col-span-7 border border-obsidian-border bg-obsidian-card p-8">
                     <form id="inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                        <!-- Web3Forms Config & Invisible Honeypot (Zero Visual Footprint) -->
+                        
+                        <!-- Web3Forms config and bot honeypot (zero visual footprint) -->
                         <input type="hidden" name="access_key" value="396ee0b1-97a8-492e-8e4d-8537a6574ce0">
                         <input type="hidden" name="subject" value="New Portfolio Inquiry — Samuel Olinsky">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -598,7 +590,7 @@
     </section>
 
     <!-- ==========================================================================
-         VII. FOOTER & COLOPHON
+         FOOTER AND COLOPHON
          ========================================================================== -->
     <footer class="py-12 border-t border-obsidian-border bg-obsidian text-silver font-mono text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -618,34 +610,33 @@
     </footer>
 
     <!-- ==========================================================================
-         MODAL ARCHITECTURE (Self-Contained Detailed Project Viewer)
+         MODAL ARCHITECTURE
          ========================================================================== -->
     <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 hidden cpu-transition">
         
         <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-obsidian-border bg-obsidian p-6 sm:p-10 text-bone shadow-2xl">
             
-            <!-- Close Modal Button -->
+            <!-- Close button -->
             <button onclick="closeProjectModal()" class="absolute top-4 right-4 p-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-crimson cpu-transition font-mono text-xs">
                 [ CLOSE ESC ]
             </button>
 
-            <!-- Modal Dynamic Content Container -->
+            <!-- Modal dynamic content container -->
             <div id="modal-content-body" class="space-y-6">
-                <!-- Injected via JavaScript -->
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Box (CPU Safe / No Alert) -->
+    <!-- Toast notification box -->
     <div id="toast-notification" class="fixed bottom-6 right-6 z-50 px-6 py-3 border border-crimson bg-obsidian-card text-bone font-mono text-xs tracking-wider shadow-lg translate-y-20 opacity-0 cpu-transition">
         <span id="toast-message">Notification Message</span>
     </div>
 
     <!-- ==========================================================================
-         JAVASCRIPT LOGIC & INTERACTION CONTROLLERS
+         JAVASCRIPT LOGIC AND INTERACTION CONTROLLERS
          ========================================================================== -->
     <script>
-        // Project Database for Instant Modal Popups
+        // Project database for instant popups
         const PROJECTS_DATA = {
             'assembly': {
                 num: 'I.01',
@@ -860,7 +851,7 @@
             }
         };
 
-        // Filter Works by Category
+        // Filter by category
         function filterProjects(category) {
             const cards = document.querySelectorAll('.project-card');
             const filterBtns = document.querySelectorAll('.work-filter-btn');
@@ -890,7 +881,7 @@
             });
         }
 
-        // Open Project Detail Modal
+        // Open project detail modal
         function openProjectModal(projectId) {
             const project = PROJECTS_DATA[projectId];
             if (!project) return;
@@ -944,19 +935,19 @@
             document.body.style.overflow = 'hidden';
         }
 
-        // Close Modal
+        // Close modal
         function closeProjectModal() {
             const modal = document.getElementById('project-modal');
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
         }
 
-        // Close Modal on ESC key
+        // Close modal on ESC key
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeProjectModal();
         });
 
-        // Copy Email Action with Toast Feedback
+        // Copy Email action with Toast feedback
         function copyContactEmail() {
             const email = "olinskysamuel@gmail.com";
             
@@ -971,7 +962,7 @@
             showToast("EMAIL COPIED: " + email);
         }
 
-        // Handle Client-Side Inquiry Form Submit (No alert)
+        // Handle client-side inquiry form submit (No alert)
         async function handleFormSubmit(event) {
             event.preventDefault();
             const form = document.getElementById('inquiry-form');
@@ -1002,7 +993,7 @@
             }
         }
 
-        // Trigger CPU-Safe Toast Notification
+        // Trigger toast notification
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const toastMsg = document.getElementById('toast-message');
@@ -1063,7 +1054,7 @@
 
             rafId = requestAnimationFrame(update);
 
-            // Return a cleanup function if you ever want to toggle it off
+            // Return a cleanup function if ever toggled off
             return () => {
                 cancelAnimationFrame(rafId);
                 counter.remove();
