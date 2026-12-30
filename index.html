@@ -14,8 +14,6 @@
 
     
     <style>
-        /* CPU-safe styling and optimization rules */
-
         /* Root settings */
         :root {
             color-scheme: dark;
@@ -30,7 +28,7 @@
             overflow-x: hidden;
         }
 
-        /* Pure CSS CPU-safe motion constraints */
+        /* Pure CSS CPU-Safe Motion Constraints: NO backdrop-blur, NO box-shadow animation, NO GPU loop */
         .cpu-transition {
             transition-property: transform, opacity;
             transition-duration: 220ms;
@@ -50,7 +48,6 @@
             contain-intrinsic-size: 1px 600px;
         }
 
-        /* Crosshair hairlines */
         .hairline-border {
             border-color: #26252b;
         }
@@ -62,7 +59,7 @@
                 linear-gradient(to bottom, rgba(38, 37, 43, 0.4) 1px, transparent 1px);
         }
 
-        /* Scrollbar */
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -89,11 +86,10 @@
     </style>
 </head>
 <body class="bg-obsidian text-bone selection:bg-crimson selection:text-bone min-h-screen flex flex-col justify-between relative">
+
     <div class="h-1 bg-gradient-to-r from-obsidian via-crimson to-obsidian w-full"></div>
 
-    <!-- ==========================================================================
-         HEADER & NAVIGATION
-         ========================================================================== -->
+
     <header class="sticky top-0 z-40 bg-obsidian/95 border-b border-obsidian-border cpu-transition">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
@@ -142,12 +138,7 @@
         </div>
     </header>
 
-    <!-- ==========================================================================
-         HERO SECTION
-         ========================================================================== -->
     <section id="hero" class="relative border-b border-obsidian-border gothic-grid-bg py-20 lg:py-32 overflow-hidden">
-        
-        <!-- Gothic Filigree Corner Markers -->
         <div class="absolute top-4 left-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
         <div class="absolute top-4 right-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
         <div class="absolute bottom-4 left-4 text-obsidian-border font-gothic text-2xl select-none">🕀</div>
@@ -190,7 +181,6 @@
 
                 </div>
 
-                <!-- Vector architectural visual (Pure Inline SVG) -->
                 <div class="lg:col-span-4 flex justify-center">
                     <div class="relative w-full max-w-sm aspect-[4/5] border border-obsidian-border bg-obsidian-card p-6 gothic-arch-clip flex flex-col justify-between items-center group hover:border-crimson/50 cpu-transition">
                         
@@ -198,7 +188,7 @@
                         <svg class="w-full h-full text-obsidian-border group-hover:text-crimson/30 cpu-transition stroke-current fill-none" viewBox="0 0 200 260" stroke-width="1">
                             <!-- Outer arch -->
                             <path d="M 10 250 L 10 80 Q 100 0 190 80 L 190 250 Z" />
-                            <!-- Inner arch -->
+                            <!-- Inner Arch -->
                             <path d="M 25 250 L 25 90 Q 100 20 175 90 L 175 250 Z" />
                             <!-- Rose window rose lines -->
                             <circle cx="100" cy="85" r="35" />
@@ -226,7 +216,7 @@
 
             </div>
 
-            <!-- Performance metrics -->
+            <!-- Key studio performance metrics -->
             <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-obsidian-border pt-8 font-mono text-xs">
                 <div class="p-4 border border-obsidian-border bg-obsidian-card/50">
                     <div class="text-silver uppercase tracking-wider text-[10px] mb-1">FPS Target</div>
@@ -249,9 +239,7 @@
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SELECTED WORKS INDEX (Filterable and Interactive Modal)
-         ========================================================================== -->
+
     <section id="works" class="py-24 border-b border-obsidian-border optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -271,19 +259,20 @@
             <!-- Category filter tabs -->
             <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs uppercase tracking-wider">
                 <button onclick="filterProjects('all')" id="filter-all" class="work-filter-btn px-4 py-2 border border-crimson bg-crimson/20 text-bone cpu-transition">
-                    ALL [5]
+                    ALL [7]
                 </button>
                 <button onclick="filterProjects('machine study')" id="filter-machine study" class="work-filter-btn px-4 py-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-bone hover:border-silver cpu-transition">
                     MACHINE STUDY [4]
                 </button>
                 <button onclick="filterProjects('web')" id="filter-web" class="work-filter-btn px-4 py-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-bone hover:border-silver cpu-transition">
-                    WEB DESIGN [1]
+                    WEB DESIGN [3]
                 </button>
             </div>
 
             <!-- Works table -->
             <div class="space-y-3" id="projects-container">
-
+                
+                <!-- Project Item 01 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('assembly')">
@@ -304,6 +293,7 @@
                     </div>
                 </div>
 
+                <!-- Project Item 02 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('hdl')">
@@ -324,6 +314,7 @@
                     </div>
                 </div>
 
+                <!-- Project Item 03 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="web" 
                      onclick="openProjectModal('portfolio')">
@@ -344,6 +335,7 @@
                     </div>
                 </div>
 
+                <!-- Project Item 04 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('verilog')">
@@ -364,6 +356,7 @@
                     </div>
                 </div>
 
+                <!-- Project Item 05 -->
                 <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer" 
                      data-category="machine study" 
                      onclick="openProjectModal('sysmon')">
@@ -384,13 +377,52 @@
                     </div>
                 </div>
 
+                <!-- Project Item 06 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer"
+                    data-category="web"
+                    onclick="openProjectModal('demo-plumbing')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.06</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                APEX PLUMBING DEMO
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">Fast-load local service site with quote form embed.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">WEB DESIGN</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026 - DEMO</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
+                <!-- Project Item 07 -->
+                <div class="project-card group border border-obsidian-border bg-obsidian-card hover:border-crimson p-6 cpu-transition cursor-pointer"
+                    data-category="web"
+                    onclick="openProjectModal('demo-roastery')">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 font-mono text-xs text-crimson font-bold">I.07</div>
+                        <div class="md:col-span-5">
+                            <h3 class="font-cinzel text-xl text-bone group-hover:text-crimson-bright cpu-transition font-bold flex items-center gap-3">
+                                KORA ROASTERY DEMO
+                                <span class="text-xs font-mono text-silver opacity-0 group-hover:opacity-100 cpu-transition">↗</span>
+                            </h3>
+                            <p class="font-editorial text-sm text-silver italic">Typography-first brand site with catering inquiry form.</p>
+                        </div>
+                        <div class="md:col-span-3 font-mono text-xs text-silver uppercase">
+                            <span class="inline-block px-2 py-0.5 border border-obsidian-border bg-obsidian">WEB DESIGN</span>
+                        </div>
+                        <div class="md:col-span-2 font-mono text-xs text-silver">2026 - DEMO</div>
+                        <div class="md:col-span-1 text-right font-mono text-xs text-crimson">VIEW →</div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         CAPABILITIES AND CRAFT MATRIX
-         ========================================================================== -->
     <section id="craft" class="py-24 border-b border-obsidian-border bg-obsidian-card/30 optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -458,15 +490,11 @@
         </div>
     </section>
 
-    <!-- ==========================================================================
-         MANIFESTO / PHILOSOPHY
-         ========================================================================== -->
+
     <section id="manifesto" class="py-24 border-b border-obsidian-border optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Left title column -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
                         <span>🕀</span> SECTION III
@@ -480,7 +508,6 @@
                     </p>
                 </div>
 
-                <!-- Right editorial text -->
                 <div class="lg:col-span-7 space-y-8 font-editorial text-xl text-silver leading-relaxed">
                     <p>
                         Modern web development and software production has succumbed to visual bloat—heavy WebGL shaders and unoptimised Vulkan shaders that drain device batteries, use excess processing power, continuous rendering loops that freeze mobile processors, and generic design templates stripped of identity.
@@ -505,15 +532,11 @@
         </div>
     </section>
 
-    <!-- ==========================================================================
-         CONTACT AND INQUIRY FORM
-         ========================================================================== -->
+
     <section id="contact" class="py-24 border-b border-obsidian-border bg-obsidian-card/40 optimize-render">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Left info -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="font-mono text-xs text-crimson uppercase tracking-widest flex items-center gap-2">
                         <span>🕀</span> SECTION IV
@@ -539,11 +562,10 @@
                     </div>
                 </div>
 
-                <!-- Right form -->
+                <!-- Right Form -->
                 <div class="lg:col-span-7 border border-obsidian-border bg-obsidian-card p-8">
                     <form id="inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                        
-                        <!-- Web3Forms config and bot honeypot (zero visual footprint) -->
+                        <!-- Web3Forms Config & Invisible Honeypot (Zero Visual Footprint) -->
                         <input type="hidden" name="access_key" value="396ee0b1-97a8-492e-8e4d-8537a6574ce0">
                         <input type="hidden" name="subject" value="New Portfolio Inquiry — Samuel Olinsky">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -589,9 +611,7 @@
         </div>
     </section>
 
-    <!-- ==========================================================================
-         FOOTER AND COLOPHON
-         ========================================================================== -->
+
     <footer class="py-12 border-t border-obsidian-border bg-obsidian text-silver font-mono text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             
@@ -609,34 +629,29 @@
         </div>
     </footer>
 
-    <!-- ==========================================================================
-         MODAL ARCHITECTURE
-         ========================================================================== -->
+
     <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 hidden cpu-transition">
         
         <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-obsidian-border bg-obsidian p-6 sm:p-10 text-bone shadow-2xl">
-            
-            <!-- Close button -->
             <button onclick="closeProjectModal()" class="absolute top-4 right-4 p-2 border border-obsidian-border bg-obsidian-card text-silver hover:text-crimson cpu-transition font-mono text-xs">
                 [ CLOSE ESC ]
             </button>
 
             <!-- Modal dynamic content container -->
             <div id="modal-content-body" class="space-y-6">
+                <!-- Injected via JavaScript -->
             </div>
         </div>
     </div>
 
-    <!-- Toast notification box -->
+    <!-- Toast notification box  -->
     <div id="toast-notification" class="fixed bottom-6 right-6 z-50 px-6 py-3 border border-crimson bg-obsidian-card text-bone font-mono text-xs tracking-wider shadow-lg translate-y-20 opacity-0 cpu-transition">
         <span id="toast-message">Notification Message</span>
     </div>
 
-    <!-- ==========================================================================
-         JAVASCRIPT LOGIC AND INTERACTION CONTROLLERS
-         ========================================================================== -->
+
     <script>
-        // Project database for instant popups
+        // Project database for instant modal popups
         const PROJECTS_DATA = {
             'assembly': {
                 num: 'I.01',
@@ -848,10 +863,58 @@
                     <circle cx="266" cy="52" r="2.5" fill="#dc2626"/>
                     <circle cx="320" cy="44" r="2.5" fill="#dc2626"/>
                 </svg>`
+            },
+            'demo-plumbing': {
+                num: 'I.06',
+                title: 'APEX PLUMBING — BUSINESS DEMO',
+                category: 'WEB-DESIGN',
+                year: '2026',
+                description: 'Example redesign for a local trades business demonstrating zero-bloat page loads, clear emergency CTAs, WhatsApp handoff, and an embedded Web3Forms quote form on static hosting.',
+                techStack: ['HTML', 'INLINE CSS', 'WEB3FORMS', 'CPU-SAFE'],
+                repoUrl: './demos/apex-plumbing.html',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <rect x="26" y="24" width="348" height="18" stroke="#8c867e" stroke-width="1"/>
+                    <rect x="26" y="52" width="190" height="72" stroke="#e8e4dc" stroke-width="1"/>
+                    <rect x="230" y="52" width="144" height="72" stroke="#dc2626" stroke-width="1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#e8e4dc">
+                        <text x="34" y="36" fill="#dc2626">DEMO 01 // TRADES &amp; SERVICE</text>
+                        <text x="36" y="70">HERO + EMERGENCY CTA</text>
+                        <text x="36" y="88" fill="#8c867e">LCP: SUB-SECOND</text>
+                        <text x="36" y="106" fill="#8c867e">WHATSAPP + SERVICES</text>
+                        <text x="242" y="70" fill="#dc2626">EMBEDDED FORM</text>
+                        <text x="242" y="88" fill="#8c867e">WEB3FORMS API</text>
+                        <text x="242" y="106" fill="#8c867e">ZERO BACKEND</text>
+                    </g>
+                </svg>`
+            },
+            'demo-roastery': {
+                num: 'I.07',
+                title: 'KORA ROASTERY — BRAND DEMO',
+                category: 'WEB-DESIGN',
+                year: '2026',
+                description: 'Example redesign for a hospitality/retail brand prioritizing crisp editorial hierarchy, system serif typography with zero font-blocking delays, and an embedded event inquiry form.',
+                techStack: ['HTML', 'INLINE CSS', 'WEB3FORMS', 'ZERO-FONT-BLOCK'],
+                repoUrl: './demos/kora-roastery.html',
+                svgPlate: `<svg class="w-full h-48 fill-none" viewBox="0 0 400 150">
+                    <rect x="10" y="10" width="380" height="130" stroke="#26252b" stroke-width="1"/>
+                    <rect x="60" y="24" width="280" height="36" stroke="#e8e4dc" stroke-width="1"/>
+                    <rect x="26" y="72" width="106" height="52" stroke="#8c867e" stroke-width="1"/>
+                    <rect x="147" y="72" width="106" height="52" stroke="#8c867e" stroke-width="1"/>
+                    <rect x="268" y="72" width="106" height="52" stroke="#dc2626" stroke-width="1"/>
+                    <g font-family="'JetBrains Mono', monospace" font-size="8" fill="#e8e4dc" text-anchor="middle">
+                        <text x="200" y="40" fill="#dc2626">DEMO 02 // EDITORIAL BRAND</text>
+                        <text x="200" y="52" fill="#8c867e">SYSTEM SERIF · 0 KB FONT WAIT</text>
+                        <text x="79" y="100">ROAST 01</text>
+                        <text x="200" y="100">ROAST 02</text>
+                        <text x="321" y="96" fill="#dc2626">CATERING</text>
+                        <text x="321" y="109" fill="#8c867e">FORM EMBED</text>
+                    </g>
+                </svg>`
             }
         };
-
-        // Filter by category
+        
+        // Filter works by category
         function filterProjects(category) {
             const cards = document.querySelectorAll('.project-card');
             const filterBtns = document.querySelectorAll('.work-filter-btn');
@@ -885,6 +948,9 @@
         function openProjectModal(projectId) {
             const project = PROJECTS_DATA[projectId];
             if (!project) return;
+            const isDemo = project.repoUrl.startsWith('./');
+            const actionLabel = isDemo ? 'Launch Live Demo →' : 'View Code on GitHub →';
+            const linkAttrs = isDemo ? '' : 'target="_blank" rel="noopener noreferrer"';
 
             const modalBody = document.getElementById('modal-content-body');
             modalBody.innerHTML = `
@@ -922,9 +988,9 @@
                 </div>
 
                 <div class="pt-4 border-t border-obsidian-border flex flex-wrap items-center justify-between gap-4">
-                    <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" 
+                    <a href="${project.repoUrl}" ${linkAttrs}
                        class="px-6 py-3 border border-crimson bg-crimson/20 hover:bg-crimson text-bone font-mono text-xs uppercase tracking-widest cpu-transition">
-                        View Code on GitHub →
+                        ${actionLabel}
                     </a>
                     <span class="font-mono text-[10px] text-silver">CPU-SAFE PLATE RENDERED LOCALLY</span>
                 </div>
@@ -935,7 +1001,6 @@
             document.body.style.overflow = 'hidden';
         }
 
-        // Close modal
         function closeProjectModal() {
             const modal = document.getElementById('project-modal');
             modal.classList.add('hidden');
@@ -962,7 +1027,7 @@
             showToast("EMAIL COPIED: " + email);
         }
 
-        // Handle client-side inquiry form submit (No alert)
+        // Handle client-side inquiry form
         async function handleFormSubmit(event) {
             event.preventDefault();
             const form = document.getElementById('inquiry-form');
@@ -993,7 +1058,6 @@
             }
         }
 
-        // Trigger toast notification
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const toastMsg = document.getElementById('toast-message');
@@ -1061,7 +1125,6 @@
             };
         }
 
-            // Initialize
             const stopFPS = initFPSCounter();
     </script>
 </body>
