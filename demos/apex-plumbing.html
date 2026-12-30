@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Plumbing &amp; Drain — 24/7 Local Service Demo</title>
+  <meta name="description" content="Same-day plumbing repairs, leak detection, and geyser installations across Midrand, Centurion &amp; Sandton." />
+
+  <link rel="preload" as="image" href="assets/pexels-asphotography-14953886.webp" fetchpriority="high" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #e2e8f0;
+      --dark: #0f172a;
+      --dark-elevated: #1e293b;
+      --dark-border: rgba(148, 163, 184, 0.24);
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-deep: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.45);
+      --amber-ink: #fde68a;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 12px 30px -12px rgba(15, 23, 42, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 4.75rem;
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      color: var(--dark);
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; border-radius: 6px; }
+
+    :focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    .demo-bar {
+      background: #020617;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .demo-bar a:hover { text-decoration: underline; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Dark Grounded Header */
+    header {
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid var(--dark-border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-deep);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand span { color: #38bdf8; }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: #cbd5e1; text-decoration: none; }
+    .nav-links a:hover { color: #ffffff; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Buttons: Deeper, flatter, crisp dark-trimmed borders */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { min-height: 40px; padding: 0.48rem 1rem; font-size: 0.86rem; }
+
+    .btn-primary {
+      background: var(--accent-deep);
+      border-color: rgba(125, 211, 252, 0.3);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: var(--wa);
+      border-color: rgba(134, 239, 172, 0.3);
+      color: #ffffff;
+    }
+    .btn-whatsapp:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Dark High-Contrast Hero */
+    .hero-band {
+      background:
+        linear-gradient(105deg, rgba(15, 23, 42, 0.93) 0%, rgba(15, 23, 42, 0.84) 52%, rgba(15, 23, 42, 0.72) 100%),
+        url("assets/pexels-asphotography-14953886.webp") center / cover no-repeat;
+      border-bottom: 1px solid #020617;
+    }
+    .hero {
+      padding: 3.5rem 1.25rem 3.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.25rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 5.25rem 1.25rem 4.75rem; }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+      border: 1px solid var(--amber-border);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      color: #f8fafc;
+    }
+    .lead {
+      color: #cbd5e1;
+      font-size: 1.06rem;
+      margin-bottom: 1.85rem;
+      max-width: 52ch;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* Dark-Trimmed Stat Card */
+    .stat-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid var(--dark-border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat {
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: #38bdf8;
+      letter-spacing: -0.02em;
+    }
+    .stat span { font-size: 0.82rem; color: #cbd5e1; }
+
+    /* Dark Trust Strip */
+    .trust-strip {
+      background: var(--dark-elevated);
+      border-bottom: 1px solid #020617;
+    }
+    .trust-grid {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .trust-item svg { color: #38bdf8; flex-shrink: 0; }
+
+    /* Sections */
+    section { padding: 3.5rem 0; }
+    .section-head { margin-bottom: 2rem; max-width: 58ch; }
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-deep);
+      margin-bottom: 0.35rem;
+    }
+    h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; color: var(--dark); }
+    .sub { color: var(--muted); font-size: 0.98rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--dark);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-top-color: var(--accent-deep); }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--dark);
+      color: #38bdf8;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 0.4rem; color: var(--dark); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Process Band */
+    .process-band {
+      background: #e2e8f0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--dark);
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Testimonial */
+    .quote-card {
+      background: var(--dark);
+      color: #f8fafc;
+      border: 1px solid #020617;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      gap: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+    .quote-card blockquote {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .quote-meta { font-size: 0.88rem; color: #94a3b8; }
+    .stars { color: #fbbf24; letter-spacing: 0.1em; font-size: 0.95rem; }
+
+    /* Contact */
+    .contact-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--dark);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .contact-wrap { padding: 2.5rem; }
+    }
+    .info-list {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .info-list a { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; }
+
+    form { display: grid; gap: 0.95rem; }
+    label { font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 0.3rem; color: var(--dark); }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--ink);
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid #bae6fd;
+      border-color: var(--accent-deep);
+      background: #ffffff;
+    }
+    .status { font-size: 0.88rem; font-weight: 600; min-height: 1.25rem; color: var(--ok); }
+    .status.is-error { color: var(--err); }
+
+    /* Grounded Dark Footer */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      border-top: 1px solid #020617;
+      padding: 2rem 0;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Mobile Sticky CTA Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--dark);
+      border-top: 1px solid var(--dark-border);
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+    }
+
+    .hidden { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="demo-bar">
+    <span><strong>Live Redesign Demo</strong> — Accessible, mobile-first &amp; zero-bloat</span>
+    <a href="../index.html#works">← Back to Portfolio</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Apex Plumbing Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </span>
+        APEX<span>PLUMBING</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#quote">Quote</a>
+      </nav>
+
+      <a href="#quote" class="btn btn-primary btn-sm">Free Quote</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="hero-band">
+      <section class="hero">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span>Same-Day Dispatch · Midrand &amp; Joburg</span>
+          <h1>Fast, transparent plumbing repairs without the guesswork.</h1>
+          <p class="lead">
+            Licensed technicians for burst pipes, geyser replacements, and leak detection. Written, upfront quotes before any work starts.
+          </p>
+          <div class="actions">
+            <a href="#quote" class="btn btn-primary">Request Callback</a>
+            <a href="https://wa.me/27000000000?text=Hi%20Apex%20Plumbing%2C%20I%20need%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <div class="stat-card" aria-label="Service highlights">
+          <div class="stat"><strong>45 min</strong><span>Avg. emergency response</span></div>
+          <div class="stat"><strong>12 mo</strong><span>Workmanship guarantee</span></div>
+          <div class="stat"><strong>99.9%</strong><span>Stable service up-time</span></div>
+          <div class="stat"><strong>4.9 / 5</strong><span>Sample client rating</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="trust-strip" aria-label="Credentials">
+      <div class="container trust-grid">
+        <span class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Upfront Fixed Quotes
+        </span>
+        <span class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          SABS-Approved Parts
+        </span>
+        <span class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Insurance COC Issued
+        </span>
+        <span class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          24/7 Emergency Line
+        </span>
+      </div>
+    </div>
+
+    <section id="services" class="container">
+      <div class="section-head">
+        <div class="eyebrow">What We Fix</div>
+        <h2>Core Plumbing Services</h2>
+        <p class="sub">Clear scope and direct booking—no buried menus or slow PDF brochures.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>Leak Detection &amp; Pipe Repairs</h3>
+          <p>Non-invasive acoustic checks and rapid copper or PEX pipe replacement to stop water loss fast.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Geyser Installations</h3>
+          <p>SABS-approved repairs, valve replacements, and full solar-ready upgrades with compliance certificates.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Blocked Drains</h3>
+          <p>High-pressure hydro-jetting and camera inspections for stubborn residential and commercial lines.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="process-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Simple Process</div>
+          <h2>From Leak to Fixed in 3 Steps</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Send a Quick Request</h3>
+            <p>Share your suburb and issue via the form or WhatsApp. We reply in under 15 minutes during dispatch hours.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Approve Upfront Pricing</h3>
+            <p>Our technician inspects the fault and provides a clear written quote before turning a single wrench.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Repaired &amp; Guaranteed</h3>
+            <p>Work is pressure-tested, the area is left spotless, and you receive a 12-month workmanship guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <figure class="quote-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>
+          “Burst geyser valve at 6 AM—Apex arrived in under an hour, quoted honestly on the spot, and had hot water restored before lunch.”
+        </blockquote>
+        <figcaption class="quote-meta">— Sample Client Review, Vorna Valley, Midrand</figcaption>
+      </figure>
+    </section>
+
+    <section id="quote" class="container" style="padding-top: 0;">
+      <div class="contact-wrap">
+        <div>
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Request a Callback</h2>
+          <p class="sub">Example embedded contact form wired to Web3Forms—works on static hosting with zero backend servers.</p>
+
+          <div class="info-list">
+            <div><strong>Direct Line:</strong> <a href="tel:+27110000000">011 000 0000</a> (placeholder)</div>
+            <div><strong>Hours:</strong> Mon–Sun, 24/7 Emergency</div>
+            <div><strong>Area:</strong> Midrand, Centurion &amp; Sandton</div>
+          </div>
+        </div>
+
+        <form id="demo-form">
+          <input type="hidden" name="access_key" value="396ee0b1-97a8-492e-8e4d-8537a6574ce0" />
+          <input type="hidden" name="subject" value="[DEMO: Apex Plumbing] Sample Quote Request" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" placeholder="e.g. Thabo M." />
+          </div>
+          <div>
+            <label for="phone">Phone or Email</label>
+            <input id="phone" name="contact" type="text" required autocomplete="tel" placeholder="082 000 0000 or name@example.com" />
+          </div>
+          <div>
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option>Emergency Leak Repair</option>
+              <option>Geyser Repair / Replacement</option>
+              <option>Blocked Drain</option>
+              <option>General Maintenance</option>
+            </select>
+          </div>
+          <div>
+            <label for="details">Brief Description</label>
+            <textarea id="details" name="message" rows="3" required placeholder="Suburb and quick description of the issue…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send Quote Request</button>
+          <div class="status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Apex Plumbing Demo — Built by Samuel Olinsky</span>
+      <span>Pure HTML + Inline CSS · Zero Render-Blocking Assets</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Quick contact actions">
+    <a href="#quote" class="btn btn-primary btn-sm">Free Quote</a>
+    <a href="https://wa.me/27000000000?text=Hi%20Apex%20Plumbing%2C%20I%20need%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+  </div>
+
+  <script>
+    document.getElementById('demo-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('form-status');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      status.classList.remove('is-error');
+      status.textContent = '';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) {
+          form.reset();
+          status.textContent = 'Demo inquiry sent! (Delivered via Web3Forms)';
+        } else {
+          status.classList.add('is-error');
+          status.textContent = 'Submission failed — check your Web3Forms key.';
+        }
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = 'Network error — unable to reach mail relay.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Quote Request';
+      }
+    });
+  </script>
+</body>
+</html>
